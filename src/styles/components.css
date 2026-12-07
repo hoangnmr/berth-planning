@@ -145,11 +145,15 @@
   font-weight: 600;
   color: var(--text-primary);
   line-height: 1.4;
+  font-family: var(--font-ui);
 }
 .ship-details-sub {
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
 }
 
 /* (SỬA LỖI 2) NÚT BẤM */
@@ -364,37 +368,71 @@
   font-weight: 500;
 }
 
-/* === Ship tooltip (hover on all ships) === */
+/* === Ship tooltip (hover on all ships) — v2 hiện đại, chuyên nghiệp === */
 .ship-tooltip {
   position: absolute;
   z-index: 65;
-  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 10px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), 0 4px 10px rgba(0, 0, 0, 0.08);
-  padding: 14px 16px;
-  max-width: 360px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 12px;
+  box-shadow:
+    0 20px 40px -12px rgba(15, 23, 42, 0.25),
+    0 8px 16px -4px rgba(15, 23, 42, 0.08);
+  padding: 0;
+  min-width: 260px;
+  max-width: 340px;
   color: var(--text-primary);
-  font-size: 0.88rem;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
   line-height: 1.5;
   pointer-events: none;
+  overflow: hidden;
+  animation: tooltipFadeIn 0.15s ease-out;
 }
-.tooltip-title {
+@keyframes tooltipFadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.ship-tooltip .tooltip-title {
+  font-family: var(--font-ui);
   font-weight: 700;
-  font-size: 1rem;
-  color: #1e3a8a;
-  margin-bottom: 8px;
-  border-bottom: 1px solid rgba(30, 58, 138, 0.15);
-  padding-bottom: 6px;
+  font-size: 0.95rem;
+  color: #ffffff;
+  background: linear-gradient(135deg, #1e3a8a 0%, #0062ff 100%);
+  padding: 10px 14px;
+  margin: 0;
+  border-bottom: none;
+  letter-spacing: 0.01em;
 }
-.tooltip-row {
-  margin-bottom: 5px;
-  color: var(--text-secondary);
-}
-.tooltip-row:last-child { margin-bottom: 0; }
-.tooltip-label {
-  font-weight: 600;
+.ship-tooltip .tooltip-row {
+  margin: 0;
+  padding: 7px 14px;
   color: var(--text-primary);
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  border-top: 1px solid rgba(15, 23, 42, 0.05);
+}
+.ship-tooltip .tooltip-row:first-of-type { border-top: none; }
+.ship-tooltip .tooltip-label {
+  font-weight: 500;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  min-width: 62px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+/* Số liệu / thời gian dùng mono */
+.ship-tooltip .tooltip-row:not(.tooltip-title) {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+.ship-tooltip .tooltip-row strong {
+  color: #0062ff;
+  font-weight: 700;
 }
 
 /* Highlight tàu chồng lấn */

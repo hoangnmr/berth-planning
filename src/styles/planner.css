@@ -53,14 +53,11 @@
 .crane-rail-block-gw-main { flex-basis: calc(743 / 1005 * 100%); } /* K12C + gap + K12A + K12 + K12B = 189+30+524=743 */
 .crane-rail-block-tt2 { flex-basis: calc(222 / 1005 * 100%); }
 
-/* Crane rail gaps */
+/* Crane rail gaps (nền trắng, không border dọc) */
 .crane-rail-gap {
   height: 100%;
-  background-color: #ffffff; /* Màu trắng */
-  border-left: 1px dashed var(--border-dark);
-  border-right: 1px dashed var(--border-dark);
-  border-top: none; /* Bỏ đường ngang */
-  border-bottom: none; /* Bỏ đường ngang */
+  background-color: #ffffff;
+  border: none;
 }
 .crane-rail-gap-10 { flex-basis: calc(10 / 1005 * 100%); }
 .crane-rail-gap-20 { flex-basis: calc(20 / 1005 * 100%); }
@@ -73,18 +70,36 @@
   position: relative;
   /* Bỏ border-bottom ở block để gap không có đường ngang */
 }
-.berth-block-k12c { flex-basis: calc(189 / 1005 * 100%); } /* 189m */
-.berth-block-k12a { flex-basis: calc(132 / 1005 * 100%); } /* 132m */
-.berth-block-k12 { flex-basis: calc(188 / 1005 * 100%); }  /* 188m */
-.berth-block-k12b { flex-basis: calc(204 / 1005 * 100%); } /* 204m */
-.berth-block-tt2  { flex-basis: calc(222 / 1005 * 100%); } /* 222m */
-
-/* Gap giữa các khối */
-.berth-gap { 
-  background-color: #ffffff; /* Màu trắng */
+.berth-block-k12c {
+  flex-basis: calc(189 / 1005 * 100%);
+  border-left: 1px solid var(--border-dark);
+  border-right: 1px solid var(--border-dark);
+}
+.berth-block-k12a {
+  flex-basis: calc(132 / 1005 * 100%);
+  border-left: 1px solid var(--border-dark);
+  border-right: none;
+}
+.berth-block-k12 {
+  flex-basis: calc(188 / 1005 * 100%);
   border-left: 1px dashed var(--border-dark);
   border-right: 1px dashed var(--border-dark);
-  border-bottom: none; /* Bỏ đường ngang */
+}
+.berth-block-k12b {
+  flex-basis: calc(204 / 1005 * 100%);
+  border-left: none;
+  border-right: 1px solid var(--border-dark);
+}
+.berth-block-tt2 {
+  flex-basis: calc(222 / 1005 * 100%);
+  border-left: 1px solid var(--border-dark);
+  border-right: 1px solid var(--border-dark);
+}
+
+/* Gap giữa các khối (nền trắng, không border dọc) */
+.berth-gap { 
+  background-color: #ffffff;
+  border: none;
 }
 .berth-gap-10 { flex-basis: calc(10 / 1005 * 100%); }  /* Gap 10m */
 .berth-gap-20 { flex-basis: calc(20 / 1005 * 100%); }  /* Gap 20m */
@@ -92,8 +107,8 @@
 
 .berth {
   height: 100%;
-  border-right: 1px dotted var(--border-dark); /* Đổi sang dotted để phân cách */
-  border-bottom: 1px dashed var(--border-dark); /* Thêm border vào berth element */
+  border-right: none;
+  border-bottom: 1px dashed var(--border-dark);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -103,8 +118,10 @@
   text-align: center;
   color: var(--text-primary);
   background: #fff !important; 
-  flex-basis: 100%; /* Mỗi berth chiếm toàn bộ block */
+  flex-basis: 100%;
   transition: background-color 0.2s ease;
+  font-family: var(--font-ui);
+  letter-spacing: 0.02em;
 }
 /* Highlight berth khi drag */
 .berth-active {
@@ -164,21 +181,34 @@
 .pitch-ruler-block {
   position: relative;
   height: 100%;
-  border-bottom: 1px solid var(--border-color); /* Thêm border cho từng block */
+  border-bottom: 1px solid var(--border-color);
 }
-.pitch-ruler-block-k12c { flex-basis: calc(189 / 1005 * 100%); }
-.pitch-ruler-block-main { flex-basis: calc(524 / 1005 * 100%); } /* K12A + K12 + K12B */
-.pitch-ruler-block-tt2 { flex-basis: calc(222 / 1005 * 100%); }
+.pitch-ruler-block-k12c {
+  flex-basis: calc(189 / 1005 * 100%);
+  border-left: 1px solid var(--border-dark);
+  border-right: 1px solid var(--border-dark);
+}
+.pitch-ruler-block-main {
+  /* K12A + K12 + K12B = 524. Liền dòng nên mô phỏng bằng border-left solid (K12A)
+     và border-right solid (K12B). Các ranh giới K12A/K12/K12B bên trong không vẽ ở
+     ruler để giữ cản thạch sạch; grid phía dưới mới vẽ nét đứt theo yêu cầu. */
+  flex-basis: calc(524 / 1005 * 100%);
+  border-left: 1px solid var(--border-dark);
+  border-right: 1px solid var(--border-dark);
+}
+.pitch-ruler-block-tt2 {
+  flex-basis: calc(222 / 1005 * 100%);
+  border-left: 1px solid var(--border-dark);
+  border-right: 1px solid var(--border-dark);
+}
 
-/* Pitch ruler gaps */
+/* Pitch ruler gaps (nền trắng, không border dọc) */
 .pitch-ruler-gap {
   position: relative;
   height: 100%;
-  background-color: #ffffff; /* Màu trắng */
-  border-left: 1px dashed var(--border-dark);
-  border-right: 1px dashed var(--border-dark);
-  border-top: none; /* Bỏ đường ngang */
-  border-bottom: none; /* Bỏ đường ngang */
+  background-color: #ffffff;
+  border: none;
+  overflow: visible;
 }
 .pitch-ruler-gap-10 { flex-basis: calc(10 / 1005 * 100%); }
 .pitch-ruler-gap-20 { flex-basis: calc(20 / 1005 * 100%); }
@@ -196,6 +226,17 @@
   font-size: 0.7rem;
   line-height: 1.2;
   width: 40px;
+}
+/* B1/B2: markers độc lập trong gap - nổi bật, ưu tiên hiển thị */
+.pitch-ruler-gap .pitch-marker {
+  z-index: 3;
+  background: #ffffff;
+  padding: 0 2px;
+  border-radius: 4px;
+}
+.pitch-ruler-gap .pitch-marker .pitch-id {
+  color: #dc3545;
+  font-weight: 700;
 }
 .pitch-dot {
   width: 8px; /* Tăng từ 6px lên 8px */
@@ -215,11 +256,17 @@
   font-weight: 600;
   color: var(--text-primary);
   font-size: 0.75rem;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
 }
 .pitch-label {
-  font-weight: 400;
+  font-weight: 500;
   color: var(--text-secondary);
   font-size: 0.7rem;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
 }
 
 /* === LƯỚI (TRỤC Y) === */
@@ -266,12 +313,18 @@
 .timeline-day-col > div:first-child {
   color: var(--text-secondary);
   font-weight: 500;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
 }
 .timeline-day-col > div:nth-child(2) {
   color: #1e7fff; /* blue */
-  font-weight: 1000;
+  font-weight: 900;
   font-size: 3rem; /* Requested larger size */
   line-height: 1.02;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
 }
 .timeline-slot-col {
   flex-basis: 40px;
@@ -285,6 +338,8 @@
   font-weight: 600;
   color: var(--text-light);
   padding: 8px 5px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
 }
 .timeline-slot:last-child { border-bottom: none; }
 
@@ -337,22 +392,48 @@
 }
 
 /* Cập nhật grid columns theo tỉ lệ mới 1005m với gap */
+/* === ĐƯỜNG LINE DỌC (THEO YÊU CẦU) ===
+   K12C : mép trái & phải line LIỀN, bỏ hết line khác
+   K12A : mép trái line LIỀN
+   K12  : mép trái & phải line ĐỨT
+   K12B : mép phải line LIỀN
+   TT2  : mép trái & phải line LIỀN
+   Dùng border-right trên mỗi cột (và border-left trên cột đầu) để tránh line đôi.
+*/
 .grid-column {
-  border-right: 1px dotted var(--border-dark);
+  border-right: none;
+  border-left: none;
 }
-.grid-column-k12c { flex-basis: calc(189 / 1005 * 100%); }
-.grid-column-k12a { flex-basis: calc(132 / 1005 * 100%); }
-.grid-column-k12 { flex-basis: calc(188 / 1005 * 100%); }
-.grid-column-k12b { flex-basis: calc(204 / 1005 * 100%); }
-.grid-column-tt2  { flex-basis: calc(222 / 1005 * 100%); }
-
-/* Gap columns trong grid */
-.grid-column-gap { 
-  background: #ffffff; /* Màu trắng */
-  border-right: 1px dashed var(--border-dark);
+.grid-column-k12c {
+  flex-basis: calc(189 / 1005 * 100%);
+  border-left: 1px solid var(--border-dark);
+  border-right: 1px solid var(--border-dark);
+}
+.grid-column-k12a {
+  flex-basis: calc(132 / 1005 * 100%);
+  border-left: 1px solid var(--border-dark);
+  border-right: none;
+}
+.grid-column-k12 {
+  flex-basis: calc(188 / 1005 * 100%);
   border-left: 1px dashed var(--border-dark);
-  border-top: none; /* Bỏ đường ngang */
-  border-bottom: none; /* Bỏ đường ngang */
+  border-right: 1px dashed var(--border-dark);
+}
+.grid-column-k12b {
+  flex-basis: calc(204 / 1005 * 100%);
+  border-left: none;
+  border-right: 1px solid var(--border-dark);
+}
+.grid-column-tt2 {
+  flex-basis: calc(222 / 1005 * 100%);
+  border-left: 1px solid var(--border-dark);
+  border-right: 1px solid var(--border-dark);
+}
+
+/* Gap columns trong grid (bỏ border riêng, chỉ giữ nền trắng) */
+.grid-column-gap {
+  background: #ffffff;
+  border: none;
 }
 .grid-column-gap-10 { flex-basis: calc(10 / 1005 * 100%); }  /* Gap 10m */
 .grid-column-gap-20 { flex-basis: calc(20 / 1005 * 100%); }  /* Gap 20m */
@@ -362,7 +443,7 @@
 .ship-position {
   background: rgba(0, 0, 0, 0.9); /* màu đen, opacity 90% - bớt trong suốt */
   color: #fff;
-  font-weight: 900; /* đậm nhất */
+  font-weight: 700;
   font-size: 0.85rem;
   padding: 2px 8px;
   border-radius: 8px;
@@ -371,4 +452,7 @@
   z-index: 2;
   position: relative;
   pointer-events: none;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
 }
